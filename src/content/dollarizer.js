@@ -7,7 +7,10 @@ import { findEvidence, originalText } from './detect.js';
 
 const SKIP = 'script,style,noscript,textarea,input,select,code,pre,[contenteditable]:not([contenteditable="false"])';
 const TIPS = '[data-dlz],[data-dlz-tip]';
-const MARKS = TIPS + ',[data-dlz-hide],[data-dlz-nob],[data-dlz-noa]';
+// data-dlz-was / data-dlz-title mirror the originals on the elements, so that a later
+// instance (extension update or reinstall with the tab open) can still restore them.
+const ATTR_MARKS = ['', '-tip', '-hide', '-nob', '-noa', '-was', '-title'].map((s) => 'data-dlz' + s);
+const MARKS = ATTR_MARKS.map((a) => `[${a}]`).join(',');
 const CSS =
   '[data-dlz-hide]{display:none!important}' +
   '[data-dlz-nob]::before{content:none!important}' +
@@ -59,6 +62,12 @@ export function createDollarizer(doc) {
     const original = view.text(node);
     texts.set(node, { original, shown: next });
     node.data = next;
+    const el = node.parentElement;
+    const was = [...el.childNodes].flatMap((n) => {
+      const rec = texts.get(n);
+      return rec && rec.shown !== rec.original ? [[rec.shown, rec.original]] : [];
+    });
+    if (was.length) el.setAttribute('data-dlz-was', JSON.stringify(was));
   }
 
   /** `text` with [start, end, replacement] edits applied. */
@@ -74,7 +83,9 @@ export function createDollarizer(doc) {
   function setTitle(el, text) {
     const rec = titles.get(el);
     const current = el.getAttribute('title');
-    titles.set(el, { original: rec && rec.ours === current ? rec.original : current, ours: text });
+    const next = { original: rec && rec.ours === current ? rec.original : current, ours: text };
+    titles.set(el, next);
+    el.setAttribute('data-dlz-title', JSON.stringify(next));
     el.setAttribute('title', text);
   }
 
@@ -218,10 +229,27 @@ export function createDollarizer(doc) {
     if (root.nodeType !== 1) return;
     for (const el of [...(root.matches(MARKS) ? [root] : []), ...root.querySelectorAll(MARKS)]) {
       restoreTitle(el);
-      for (const a of ['data-dlz', 'data-dlz-tip', 'data-dlz-hide', 'data-dlz-nob', 'data-dlz-noa']) {
-        el.removeAttribute(a);
+      for (const a of ATTR_MARKS) el.removeAttribute(a);
+    }
+  }
+
+  /** Undo what a previous, now dead, instance left in the page. */
+  function recover() {
+    if (!doc.querySelector('style[data-dlz-css]') && !doc.body.querySelector(MARKS)) return;
+    for (const el of doc.body.querySelectorAll('[data-dlz-was]')) {
+      const was = JSON.parse(el.getAttribute('data-dlz-was'));
+      for (const node of el.childNodes) {
+        const i = node.nodeType === 3 ? was.findIndex(([shown]) => shown === node.data) : -1;
+        if (i < 0) continue;
+        const [[shown, original]] = was.splice(i, 1);
+        texts.set(node, { original, shown });
       }
     }
+    for (const el of doc.body.querySelectorAll('[data-dlz-title]')) {
+      titles.set(el, JSON.parse(el.getAttribute('data-dlz-title')));
+    }
+    revert(doc.body);
+    doc.querySelectorAll('style[data-dlz-css]').forEach((n) => n.remove());
   }
 
   /** The subtree to redo after a change at `node`: a few levels up while it stays small. */
@@ -288,6 +316,7 @@ export function createDollarizer(doc) {
     if (replace) {
       style = doc.createElement('style');
       style.textContent = CSS;
+      style.setAttribute('data-dlz-css', '');
       doc.documentElement.append(style);
     }
     doc.addEventListener('mouseover', hover, true);
@@ -318,6 +347,8 @@ export function createDollarizer(doc) {
     style?.remove();
     style = null;
   }
+
+  recover();
 
   return {
     /** price: toman per USD, or null/0 to restore the page. enabled=false: tooltips only. */

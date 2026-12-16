@@ -232,7 +232,7 @@ test('storage: enabled, rate, no rate', async () => {
 function stripped(doc) {
   const clone = doc.body.cloneNode(true);
   for (const el of clone.querySelectorAll('*')) {
-    for (const a of ['title', 'data-dlz', 'data-dlz-tip']) el.removeAttribute(a);
+    for (const a of ['title', 'data-dlz', 'data-dlz-tip', 'data-dlz-title']) el.removeAttribute(a);
   }
   return clone.innerHTML;
 }
@@ -377,4 +377,22 @@ test('unnamed icons beside counts, ratings and phones stay untouched', () => {
   const p = page(['721,000', '3,585,000', '10,990,000'].map((v) => card(v)).join(''));
   p.dollarizer.update(RATE);
   assert.equal(p.doc.querySelectorAll('[data-dlz]').length, 0);
+});
+
+test('a new instance restores what a dead one left behind (update with the tab open)', () => {
+  const p = page(
+    '<div id="t"><span title="x">۱,۲۴۰,۰۰۰</span><dds-icon name="value-toman"></dds-icon></div><p>۵۰۰,۰۰۰ تومان</p>',
+  );
+  const before = p.doc.body.innerHTML;
+  p.dollarizer.update(RATE); // then the instance dies without cleaning up
+
+  const next = createDollarizer(p.doc);
+  assert.equal(p.doc.body.innerHTML, before);
+  assert.equal(p.doc.querySelector('style'), null);
+
+  next.update(RATE);
+  assert.equal(shown(p.$('#t')), '≈ $12.40');
+  assert.equal(p.doc.querySelectorAll('style').length, 1);
+  next.update(null);
+  assert.equal(p.doc.body.innerHTML, before);
 });
