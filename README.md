@@ -2,6 +2,12 @@
 
 Shows Toman/Rial prices on Iranian websites in US dollars. Manifest V3, Chrome and Firefox (140+).
 
+Prices are converted in place at the current free-market rate, and hovering one shows the original. No data is collected.
+
+**[Website](https://syblock.github.io/dollarize/)** | [Privacy policy](https://syblock.github.io/dollarize/privacy.html) | Firefox and Chrome store listings: coming soon (in review)
+
+![A Digikala product list with prices shown in US dollars](docs/1-digikala.png)
+
 ## Build
 
 ```sh
@@ -24,6 +30,7 @@ npm run zip     # dist/packages/*.zip
 - `src/background/` two-hourly refresh, and the header rule bonbast needs
 - `src/popup/` popup UI
 - `src/content/` price detection and conversion
+- `docs/` the website (GitHub Pages)
 
 ## Data contract (`storage.local`)
 

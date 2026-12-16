@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollarize: Toman and Rial prices in US dollars</title>
+<meta name="description" content="A browser extension for Firefox and Chrome that shows Toman and Rial prices on web pages in US dollars.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">Dollarize</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#screenshots">Screenshots</a>
+    <a href="#install">Install</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#farsi" lang="fa">فارسی</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Read Iranian prices in dollars</h1>
+      <p class="lede">Dollarize converts Toman and Rial prices on the page you are viewing into US dollars, at the current free-market rate. For Firefox and Chrome.</p>
+      <a class="button" href="#install">How to install</a>
+      <a href="https://github.com/syblock/dollarize">Source on GitHub</a>
+    </div>
+    <div class="tag">
+      <p class="item">iPhone 16, 128 GB</p>
+      <p class="price">
+        <span class="toman" lang="fa" dir="rtl">۳۵۶,۹۹۹,۰۰۰ تومان</span>
+        <span class="usd">≈ $1,242</span>
+      </p>
+      <label class="switch"><input type="checkbox" role="switch">Show in dollars</label>
+      <small>An example at 287,500 Toman per dollar. The extension uses the latest rate.</small>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <div class="features">
+      <div><h3>Converts prices in place</h3><p>Toman and Rial amounts become dollar amounts inside the page, including crossed-out old prices and content loaded as you scroll.</p></div>
+      <div><h3>Keeps the original one hover away</h3><p>Point at a converted price to see what the site wrote.</p></div>
+      <div><h3>Turns off without a reload</h3><p>Switch it off and pages return to Toman. Hovering a price then shows its value in dollars.</p></div>
+      <div><h3>Takes its rate from five sites</h3><p>bonbast, alanchand, eghtesadnews, tgju and navasan are combined into one rate, refreshed every two hours or when you ask.</p></div>
+      <div><h3>Collects nothing</h3><p>No account, analytics or ads. Pages are read inside your browser only. See the <a href="privacy.html">privacy policy</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure class="wide"><img src="1-digikala.png" width="1280" height="800" alt="A Digikala product list with prices shown in US dollars"><figcaption>Product prices on Digikala</figcaption></figure>
+      <figure><img src="2-divar.png" width="1280" height="800" loading="lazy" alt="Divar laptop listings with prices shown in US dollars"><figcaption>Listings on Divar</figcaption></figure>
+      <figure><img src="3-popup.png" width="1280" height="800" loading="lazy" alt="The Dollarize popup showing the dollar rate, an on/off switch and a refresh button"><figcaption>The popup: rate, switch and refresh</figcaption></figure>
+      <figure class="wide"><img src="4-tooltip.png" width="1280" height="800" loading="lazy" alt="Illustration of a tooltip with the original Toman price over a converted price"><figcaption>Hovering shows the original price. The tooltip in this image is drawn for illustration; yours is styled by your browser.</figcaption></figure>
+    </div>
+    <p><small>Dollarize is not affiliated with the websites shown.</small></p>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <div class="stores">
+      <div class="store"><h3>Firefox 140 or newer</h3><p><strong>Coming soon.</strong> The add-on is in review.</p></div>
+      <div class="store"><h3>Chrome 110 or newer</h3><p><strong>Coming soon.</strong> The extension is in review.</p></div>
+    </div>
+    <p>Until then, you can build it from source:</p>
+<pre><code>git clone https://github.com/syblock/dollarize.git
+cd dollarize
+npm install
+npm run build</code></pre>
+    <p>In Chrome, open <code>chrome://extensions</code>, enable Developer mode, choose “Load unpacked” and pick <code>dist/chrome</code>. In Firefox, open <code>about:debugging#/runtime/this-firefox</code>, choose “Load Temporary Add-on” and pick <code>dist/firefox/manifest.json</code>. Firefox removes temporary add-ons when it restarts.</p>
+  </section>
+
+  <section id="farsi" class="fa" lang="fa" dir="rtl">
+    <h2>قیمت‌های تومان و ریال، به دلار</h2>
+    <p>دلارایز افزونه‌ای برای فایرفاکس و کروم است که قیمت‌های تومان و ریال را در همان صفحه‌ای که می‌بینید، با نرخ بازار آزاد به دلار آمریکا نشان می‌دهد.</p>
+    <ul>
+      <li>با نگه داشتن نشانگر روی قیمت، مبلغ اصلی را می‌بینید.</li>
+      <li>اگر تبدیل را خاموش کنید، صفحه به تومان برمی‌گردد و معادل دلاری فقط با نگه داشتن نشانگر دیده می‌شود.</li>
+      <li>نرخ از bonbast، alanchand، eghtesadnews، tgju و navasan گرفته و هر دو ساعت تازه می‌شود.</li>
+      <li>هیچ داده‌ای از شما جمع‌آوری نمی‌شود.</li>
+    </ul>
+    <p><strong>به‌زودی</strong> در فروشگاه افزونه‌های فایرفاکس و کروم. هر دو در حال بررسی‌اند.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  Dollarize is made by <a href="https://syblock.dev">syblock</a>.
+  <a href="https://github.com/syblock/dollarize/issues">Report a problem</a> or read the <a href="privacy.html">privacy policy</a>.
+</footer>
+</body>
+</html>
