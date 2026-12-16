@@ -1,0 +1,23 @@
+{
+  "name": "dollarize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "lint": "npm run build && web-ext lint -s dist/firefox",
+    "zip:chrome": "web-ext build -s dist/chrome -a dist/packages -n dollarize-chrome-{version}.zip --overwrite-dest",
+    "zip:firefox": "web-ext build -s dist/firefox -a dist/packages -n dollarize-firefox-{version}.zip --overwrite-dest",
+    "zip": "npm run build && npm run zip:chrome && npm run zip:firefox"
+  },
+  "dependencies": {
+    "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "vazirmatn": "^33.0.3",
+    "web-ext": "^10.10.0"
+  }
+}

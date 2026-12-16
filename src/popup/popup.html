@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dollarize</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Dollarize</h1>
+      <p id="state" class="muted"></p>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabled" role="switch" aria-label="نمایش قیمت‌ها به دلار">
+      <span aria-hidden="true"></span>
+    </label>
+  </header>
+
+  <p id="hint" class="muted hint" hidden>با نگه داشتن نشانگر روی قیمت، معادل دلاری آن را می‌بینید.</p>
+
+  <main class="tag" aria-live="polite">
+    <div id="rate" hidden>
+      <p>۱ دلار آمریکا =</p>
+      <p class="amount"><strong id="price"></strong> <span>تومان</span></p>
+    </div>
+    <p id="empty" class="empty" hidden>نرخ در دسترس نیست</p>
+  </main>
+
+  <footer>
+    <p class="muted">آخرین بروزرسانی: <span id="updated">—</span></p>
+    <button id="refresh" type="button" aria-label="بروزرسانی نرخ" title="بروزرسانی نرخ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6M20 4v7h-7"/></svg>
+    </button>
+  </footer>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+  <script src="popup.js"></script>
+</body>
+</html>
