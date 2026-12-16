@@ -51,7 +51,7 @@ nav a:hover { color: var(--accent); }
 .tag small { display: block; margin-top: 1.25rem; opacity: .7; }
 
 section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem 3rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 2rem 3rem; }
 .features p { color: var(--muted); margin: 0; }
 
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
@@ -64,6 +64,7 @@ figcaption { margin-top: .6rem; color: var(--muted); font-size: .95rem; }
 .store { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; }
 .store strong { color: var(--accent); }
 .store p { margin: 0; }
+code { overflow-wrap: anywhere; }
 pre { overflow-x: auto; background: var(--band); color: var(--band-ink); padding: 1.25rem; border-radius: .75rem; direction: ltr; text-align: left; }
 
 .fa { line-height: 1.9; }
