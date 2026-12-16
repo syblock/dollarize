@@ -29,7 +29,7 @@ export function manifest(target, version) {
     background: { scripts: ['background.js'] },
     browser_specific_settings: {
       gecko: {
-        id: 'dollarize@dollarize.ir',
+        id: 'dollarize@syblock.dev',
         strict_min_version: '140.0',
         data_collection_permissions: { required: ['none'] },
       },
